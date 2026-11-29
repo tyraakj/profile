@@ -1,60 +1,60 @@
-import { useEffect, useState } from "react";
-import { useConstellation } from "../../hooks/useConstellation";
+import type { RefObject } from "react";
 import { meta } from "../../data/portfolio";
+import LogoPill from "../LogoPill";
 
-export default function Hero() {
-  const canvasRef = useConstellation("hero-ui");
-  const [clock, setClock] = useState("—");
+interface HeroProps {
+  heroRef: RefObject<HTMLElement | null>;
+  cardRef: RefObject<HTMLDivElement | null>;
+}
 
-  useEffect(() => {
-    const tick = () => {
-      const ist = new Date(
-        new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
-      );
-      const h = String(ist.getHours()).padStart(2, "0");
-      const m = String(ist.getMinutes()).padStart(2, "0");
-      const s = String(ist.getSeconds()).padStart(2, "0");
-      setClock(`${h}:${m}:${s} IST`);
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
+const HERO_STACK = ["TypeScript", "React", "Next.js", "Go", "Node.js", "Python"];
+
+export default function Hero({ heroRef, cardRef }: HeroProps) {
+  const scrollToTimeline = () => {
+    document.getElementById("drive-timeline")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <section id="hero">
-      <canvas id="constellation-canvas" ref={canvasRef} />
-      <div className="hero-ui" id="hero-ui">
-        <div className="hero-bottom">
-          <div className="hero-left">
-            <div className="hero-name">{meta.name}</div>
-            <div className="hero-role">
-              {meta.title} · {meta.subtitle}
-            </div>
-            <p className="hero-desc">
-              Building distributed systems, AI-integrated platforms, and Web3
-              infrastructure — backend-first, product-minded. Based in Mumbai.
-              {meta.available && " Available for internships."}
-            </p>
-            <div className="hero-cta-wrap">
-              <a href="#projects" className="btn btn-filled">View Work</a>
-              <a href="#contact" className="btn btn-outline">Get in Touch</a>
-              <a href="/Tyra_Javed_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-resume">
-                <span className="resume-icon">↓</span> Resume
-              </a>
-            </div>
+    <section id="hero" ref={heroRef}>
+      <div className="hero-ui hero-ui-centered" id="hero-ui">
+        <div className="hero-editorial" ref={cardRef}>
+          <div className="hero-eyebrow">
+            <span>{meta.title.toUpperCase()}</span>
           </div>
-          <div className="hero-right">
-            <h2>{meta.coords}</h2>
-            <h2>{meta.location}</h2>
-            <h2>{clock}</h2>
-            <div className="hero-scatter-hint">
-              <h2>Click canvas to scatter</h2>
+
+          <h1 className="hero-editorial-title">TYRA KJ</h1>
+
+          <p className="hero-editorial-bio">
+            Building web, mobile, and AI agent architectures across TypeScript, Go, and Python.
+            Shipped remote autonomous AI agent harnesses and decentralized P2P networks; 4× hackathon winner.
+          </p>
+
+          <div className="hero-editorial-actions">
+            <button type="button" onClick={scrollToTimeline} className="btn-editorial-dark">
+              View Work →
+            </button>
+            <a
+              href={meta.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-editorial-light"
+            >
+              Resume ⤓
+            </a>
+          </div>
+
+          <div className="hero-stack-strip">
+            <div className="hero-stack-caption">BUILT ACROSS THE STACK</div>
+            <div className="hero-stack-pills">
+              {HERO_STACK.map((item) => (
+                <LogoPill key={item} label={item} />
+              ))}
             </div>
           </div>
         </div>
-        <div className="scroll-hint">
-          Scroll
+
+        <div className="scroll-hint" aria-hidden="true">
+          <span>SCROLL TO DRIVE</span>
           <div className="scroll-line" />
         </div>
       </div>
