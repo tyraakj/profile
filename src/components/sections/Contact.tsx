@@ -1,71 +1,127 @@
-import { useState } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { meta } from "../../data/portfolio";
 
-type ContactMethod = "email" | "github" | "linkedin";
+interface ContactProps {
+  sectionRef?: RefObject<HTMLElement | null>;
+}
 
-export default function Contact() {
-  const [terminalState, setTerminalState] = useState<"idle" | "executing">("idle");
-  const [activeCommand, setActiveCommand] = useState<string>("");
+interface SignPlank {
+  id: string;
+  title: string;
+  subtitle: string;
+  direction: "right" | "left";
+  bg: string;
+  ink: string;
+  tiltDeg: number;
+  widthPx: number;
+  href: string;
+  external?: boolean;
+}
 
-  const executeCommand = (method: ContactMethod, url: string) => {
-    if (terminalState === "executing") return;
-    setActiveCommand(`> tyra.contact --method ${method}`);
-    setTerminalState("executing");
+const SIGN_PLANKS: ReadonlyArray<SignPlank> = [
+  {
+    id: "email",
+    title: "EMAIL",
+    subtitle: meta.email,
+    direction: "right",
+    bg: "#FACC15",
+    ink: "#111111",
+    tiltDeg: -1.4,
+    widthPx: 390,
+    href: `mailto:${meta.email}`,
+  },
+  {
+    id: "phone",
+    title: "PHONE",
+    subtitle: meta.phone,
+    direction: "left",
+    bg: "#881337",
+    ink: "#FAF9F6",
+    tiltDeg: 2.2,
+    widthPx: 340,
+    href: `tel:${meta.phone.replace(/[^+\d]/g, "")}`,
+  },
+  {
+    id: "github",
+    title: "GITHUB",
+    subtitle: "github.com/tyraakj",
+    direction: "right",
+    bg: "#0B6B46",
+    ink: "#FAF9F6",
+    tiltDeg: -1.0,
+    widthPx: 375,
+    href: meta.github,
+    external: true,
+  },
+  {
+    id: "linkedin",
+    title: "LINKEDIN",
+    subtitle: "linkedin.com/in/tyraakj",
+    direction: "left",
+    bg: "#1D4ED8",
+    ink: "#FAF9F6",
+    tiltDeg: 1.8,
+    widthPx: 410,
+    href: meta.linkedin,
+    external: true,
+  },
+  {
+    id: "x",
+    title: "X // SOCIAL",
+    subtitle: "x.com/tyraaakj",
+    direction: "right",
+    bg: "#C2410C",
+    ink: "#FAF9F6",
+    tiltDeg: -1.5,
+    widthPx: 335,
+    href: meta.x,
+    external: true,
+  },
+];
 
-    // Instantaneous redirect as requested
-    if (method === "email") {
-      window.location.href = url;
-    } else {
-      window.open(url, "_blank");
-    }
-
-    // Reset terminal state
-    setTimeout(() => {
-      setTerminalState("idle");
-      setActiveCommand("");
-    }, 1500);
-  };
-
+export default function Contact({ sectionRef }: ContactProps) {
   return (
-    <section id="contact">
-      <div className="section-label">Contact Me</div>
+    <section id="contact" ref={sectionRef} className="contact-signpost-section">
+      <div className="drive-finish-gate">
+        <div className="drive-checkered-bar" aria-hidden="true" />
+        <span className="drive-finish-label">CHECKERED FINISH // ROUTE TERMINUS</span>
+      </div>
 
+      <h2 className="section-label">Contact Me</h2>
 
-      {/* Executable Terminal */}
-      <div className="cli-terminal">
-        <div className="cli-header">
-          <div className="cli-dots">
-            <span className="cli-dot red"></span>
-            <span className="cli-dot yellow"></span>
-            <span className="cli-dot green"></span>
-          </div>
-          <span className="cli-title">tyra@server:~/contact</span>
+      <div className="signpost-wrapper">
+        <div className="signpost-disc" title={`${meta.location} (${meta.coords})`}>
+          <span className="signpost-disc-code">TYR</span>
+          <span className="signpost-disc-loc">BOM</span>
         </div>
-        <div className="cli-body">
-          {terminalState === "idle" ? (
-            <div className="cli-idle">
-              <div className="cli-output">Available endpoints. Click to execute:</div>
-              <button className="cli-cmd-btn" onClick={() => executeCommand("email", `mailto:${meta.email}`)}>
-                <span className="cli-caret">&gt;</span> tyra.contact --method email
-              </button>
-              <button className="cli-cmd-btn" onClick={() => executeCommand("github", meta.github)}>
-                <span className="cli-caret">&gt;</span> tyra.contact --method github
-              </button>
-              <button className="cli-cmd-btn" onClick={() => executeCommand("linkedin", meta.linkedin)}>
-                <span className="cli-caret">&gt;</span> tyra.contact --method linkedin
-              </button>
-              <div className="cli-prompt">
-                <span className="cli-caret">&gt;</span> <span className="cli-cursor">_</span>
-              </div>
-            </div>
-          ) : (
-            <div className="cli-executing">
-              <div className="cli-command">{activeCommand}</div>
-              <div className="cli-log">Resolving target DNS... <span className="ok">[OK]</span></div>
-              <div className="cli-log">Establishing secure connection... <span className="ok">[OK]</span></div>
-              <div className="cli-log success">Handshake complete. Routing...</div>
-            </div>
-          )}
+
+        <div className="signpost-assembly signpost-centered">
+          <div className="signpost-pole-timber" aria-hidden="true" />
+
+          <div className="signpost-plank-stack">
+            {SIGN_PLANKS.map((plank) => (
+              <a
+                key={plank.id}
+                href={plank.href}
+                target={plank.external ? "_blank" : undefined}
+                rel={plank.external ? "noopener noreferrer" : undefined}
+                className={`stagger-plank point-${plank.direction}`}
+                style={
+                  {
+                    "--plank-bg": plank.bg,
+                    "--plank-ink": plank.ink,
+                    "--plank-tilt": `${plank.tiltDeg}deg`,
+                    "--plank-w": `${plank.widthPx}px`,
+                  } as CSSProperties
+                }
+              >
+                <div className="stagger-plank-inner">
+                  <span className="stagger-plank-title">{plank.title}</span>
+                  <span className="stagger-plank-sub">{plank.subtitle}</span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

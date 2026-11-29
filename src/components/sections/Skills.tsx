@@ -1,94 +1,85 @@
-import { useState } from "react";
+import type { CSSProperties, RefObject } from "react";
+import { useEffect } from "react";
+import type { SkillStop } from "../../lib/highwayData";
+import LogoPill from "../LogoPill";
 
-const stack = [
-  {
-    id: "frontend",
-    label: "Client Edge",
-    index: "01",
-    color: "#38BDF8",
-    primary: ["React", "Next.js", "React Native"],
-    supporting: ["TypeScript", "JavaScript", "Vercel"],
-  },
-  {
-    id: "backend",
-    label: "API Layer",
-    index: "02",
-    color: "#C2255C",
-    primary: ["Spring Boot", "FastAPI"],
-    supporting: ["Java", "Python", "Spring Security"],
-  },
-  {
-    id: "ai",
-    label: "AI & Data",
-    index: "03",
-    color: "#A78BFA",
-    primary: ["LangChain", "LangGraph", "watsonx.ai"],
-    supporting: ["FAISS", "PostgreSQL", "Supabase", "NeonDB"],
-  },
-  {
-    id: "infra",
-    label: "Infrastructure",
-    index: "04",
-    color: "#0D9488",
-    primary: ["Apache Kafka", "Redis", "Docker"],
-    supporting: ["AWS S3", "Railway"],
-  },
-  {
-    id: "blockchain",
-    label: "Web3",
-    index: "05",
-    color: "#34D399",
-    primary: ["Solidity", "Base L2"],
-    supporting: ["ethers.js", "OpenZeppelin", "ERC-3009"],
-  },
-];
+interface SkillsProps {
+  sectionRef: RefObject<HTMLElement | null>;
+  cardRefs: RefObject<Map<string, HTMLElement>>;
+  stops: SkillStop[];
+  activeStopId: string | null;
+}
 
-export default function Skills() {
-  const [hoveredCat, setHoveredCat] = useState<string | null>(null);
+export default function Skills({
+  sectionRef,
+  cardRefs,
+  stops,
+  activeStopId,
+}: SkillsProps) {
+  useEffect(() => {
+    const map = cardRefs.current;
+    const section = sectionRef.current;
+    if (!section) return;
+    const registeredIds: string[] = [];
+    const cards = section.querySelectorAll<HTMLElement>("[data-stop-id]");
+    for (const card of cards) {
+      const id = card.dataset.stopId;
+      if (id) {
+        map.set(id, card);
+        registeredIds.push(id);
+      }
+    }
+    return () => {
+      for (const id of registeredIds) {
+        map.delete(id);
+      }
+    };
+  }, [sectionRef, cardRefs, stops]);
 
   return (
-    <section id="skills">
-      <div className="section-label">Tech Stack</div>
-
-      {/* Signal Flow Line */}
-      <div className="stack-signal">
-        <div className="signal-line" />
-        <div className="signal-dot d1" />
-        <div className="signal-dot d2" />
-        <div className="signal-dot d3" />
-      </div>
-
-      <div className="stack-grid">
-        {stack.map((cat, i) => (
-          <div
-            key={cat.id}
-            className={`stack-card${hoveredCat === cat.id ? " active" : ""}${hoveredCat && hoveredCat !== cat.id ? " dimmed" : ""}`}
-            style={{ "--cat-color": cat.color, "--card-i": i } as React.CSSProperties}
-            onMouseEnter={() => setHoveredCat(cat.id)}
-            onMouseLeave={() => setHoveredCat(null)}
-          >
-            <div className="stack-card-glow" />
-            <div className="stack-card-header">
-              <div className="stack-card-dot" />
-              <span className="stack-card-index">{cat.index}</span>
-              <span className="stack-card-label">{cat.label}</span>
-            </div>
-            <div className="stack-primary-nodes">
-              {cat.primary.map((tech) => (
-                <div key={tech} className="stack-node">
-                  {tech}
-                </div>
-              ))}
-            </div>
-            <div className="stack-supporting">
-              {cat.supporting.map((tag) => (
-                <span key={tag} className="stack-stag">
-                  {tag}
-                </span>
-              ))}
-            </div>
+    <section id="skills" ref={sectionRef} className="drive-skills-section">
+      <div className="drive-highway-container">
+        <div className="drive-sector-block">
+          <div className="drive-sector-gate">
+            <span className="drive-sector-code">SECTOR 04</span>
+            <span className="drive-sector-spacer" aria-hidden="true" />
+            <h2 className="drive-sector-title">Tech Stack</h2>
           </div>
-        ))}
+
+          <div className="drive-sector-rows">
+            {stops.map((cat) => {
+              const isLit = activeStopId === cat.id;
+              return (
+                <div key={cat.id} className="drive-row">
+                  <div
+                    data-stop-id={cat.id}
+                    className={`drive-entry sector-skills side-${cat.side}${isLit ? " is-active" : ""}`}
+                    style={{ "--card-accent": cat.color } as CSSProperties}
+                  >
+                    <div className="drive-connector" aria-hidden="true" />
+
+                    {/* Reflective Highway Green Direction Plaque pointing into the headlight lane */}
+                    <div className="skill-highway-plaque-row">
+                      <div className={`skill-highway-plaque dir-${cat.side}`}>
+                        <span className="skill-plaque-index">{cat.index}</span>
+                        <h3 className="skill-plaque-title">{cat.label}</h3>
+                      </div>
+                    </div>
+
+                    <div className="drive-entry-pills drive-skill-pills">
+                      {cat.primary.map((tech) => (
+                        <LogoPill key={tech} label={tech} accentColor={cat.color} />
+                      ))}
+                      {cat.supporting.map((tag) => (
+                        <LogoPill key={tag} label={tag} accentColor={cat.color} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
