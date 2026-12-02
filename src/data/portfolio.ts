@@ -11,7 +11,6 @@ export const meta = {
   location: "Mumbai, India",
   coords: "19.0760° N / 72.8777° E",
   email: "tyra191712@gmail.com",
-  phone: "+91-8928817540",
   github: "https://github.com/tyraakj",
   linkedin: "https://linkedin.com/in/tyraakj",
   x: "https://x.com/tyraaakj",

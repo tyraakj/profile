@@ -7,7 +7,6 @@ export interface AgentMetaLike {
   location: string;
   coords: string;
   email: string;
-  phone: string;
   github: string;
   linkedin: string;
   x: string;
@@ -58,7 +57,6 @@ export function buildAgentMarkdown(
     "",
     "## Contact",
     `- Email: ${meta.email} (mailto:${meta.email})`,
-    `- Phone: ${meta.phone}`,
     `- GitHub: ${meta.github}`,
     `- LinkedIn: ${meta.linkedin}`,
     `- X: ${meta.x}`,

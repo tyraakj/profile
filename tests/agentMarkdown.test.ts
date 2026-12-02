@@ -18,7 +18,6 @@ test("buildAgentMarkdown formats sections, experience dates, hack links, project
       location: "Mumbai, India",
       coords: "19.0760° N / 72.8777° E",
       email: "tyra191712@gmail.com",
-      phone: "+91-8928817540",
       github: "https://github.com/tyraakj",
       linkedin: "https://linkedin.com/in/tyraakj",
       x: "https://x.com/tyraaakj",
@@ -105,5 +104,5 @@ test("buildAgentMarkdown formats sections, experience dates, hack links, project
   assert.ok(md.includes("### Caliper — LLM Load Tester [IN PROGRESS]"));
   assert.ok(md.includes("- GitHub Repo: https://github.com/tyraakj/Caliper"));
   assert.ok(md.includes("**Languages:** Go, TypeScript, SQL"));
-  assert.ok(md.includes("Phone: +91-8928817540"));
+  assert.ok(!md.includes("Phone:"));
 });

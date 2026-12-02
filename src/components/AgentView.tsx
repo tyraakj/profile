@@ -198,9 +198,6 @@ export default function AgentView({ onExitAgentView }: AgentViewProps) {
                 Email: <a href={`mailto:${meta.email}`}>{meta.email}</a>
               </li>
               <li>
-                Phone: <a href={`tel:${meta.phone.replace(/[^+\d]/g, "")}`}>{meta.phone}</a>
-              </li>
-              <li>
                 GitHub:{" "}
                 <a href={meta.github} target="_blank" rel="noopener noreferrer">
                   {meta.github}
