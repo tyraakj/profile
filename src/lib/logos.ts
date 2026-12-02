@@ -1,10 +1,12 @@
 const LOGO_DEV_TOKEN = "pk_BZOhereATUe11DHE7ILvBg";
 
-// Explicit brand marks for protocols whose apex domain is ambiguous or missing on logo.dev.
+// Explicit brand marks for technologies/protocols whose apex domain is ambiguous or missing on logo.dev.
 const DIRECT_ENTITY_LOGOS: Record<string, string> = {
   "Fhenix Hackathon": "https://avatars.githubusercontent.com/u/137282759?s=200&v=4",
   Fhenix: "https://avatars.githubusercontent.com/u/137282759?s=200&v=4",
   FHE: "https://avatars.githubusercontent.com/u/137282759?s=200&v=4",
+  JavaScript:
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
 };
 
 const ENTITY_DOMAINS: Record<string, string> = {
@@ -21,7 +23,6 @@ const ENTITY_DOMAINS: Record<string, string> = {
   Go: "go.dev",
   WebRTC: "webrtc.org",
   TypeScript: "typescriptlang.org",
-  JavaScript: "javascript.com",
   React: "react.dev",
   "React Native": "react.dev",
   "React Native (Expo)": "react.dev",

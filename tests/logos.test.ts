@@ -22,5 +22,10 @@ test("getEntityLogoUrl resolves known tech/org names and returns null for unknow
     getEntityLogoUrl("Fhenix Hackathon"),
     "https://avatars.githubusercontent.com/u/137282759?s=200&v=4"
   );
+  assert.equal(
+    getEntityLogoUrl("JavaScript"),
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+  );
+  assert.ok(!getEntityLogoUrl("JavaScript")?.includes("javascript.com"));
   assert.equal(getEntityLogoUrl("Custom Internal Thing"), null);
 });
