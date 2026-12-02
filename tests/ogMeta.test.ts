@@ -34,12 +34,15 @@ test("src/assets/og.jpg is a valid 1200x630 JPEG under 300 KB for WhatsApp", () 
 
 test("index.html declares Open Graph and Twitter metadata for og.jpg and favicons", () => {
   const html = readFileSync("index.html", "utf8");
+  assert.ok(html.includes("<title>Tyra KJ | Full-Stack &amp; AI Engineer</title>"));
+  assert.ok(html.includes('property="og:title" content="Tyra KJ | Full-Stack &amp; AI Engineer"'));
   assert.ok(html.includes('property="og:image" content="https://tyrakj.vercel.app/og.jpg"'));
   assert.ok(html.includes('property="og:image:secure_url" content="https://tyrakj.vercel.app/og.jpg"'));
   assert.ok(html.includes('property="og:image:type" content="image/jpeg"'));
   assert.ok(html.includes('property="og:image:width" content="1200"'));
   assert.ok(html.includes('property="og:image:height" content="630"'));
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  assert.ok(html.includes('name="twitter:title" content="Tyra KJ | Full-Stack &amp; AI Engineer"'));
   assert.ok(html.includes('name="twitter:image" content="https://tyrakj.vercel.app/og.jpg"'));
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="/favicon.svg"'));
   assert.ok(html.includes('rel="icon" type="image/png" sizes="180x180" href="/favicon.png"'));
