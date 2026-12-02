@@ -1,8 +1,8 @@
-# Design Specification: Warm-Cream Name-Only Open Graph Image (`og.png`)
+# Design Specification: Warm-Cream Name-Only Open Graph Image (`og.jpg`) & GitHub-Grid `T` Favicon
 
 **Date:** 2026-12-02  
-**Dimensions:** `1200×630` PNG (`src/assets/og.png`, served at `/og.png`)  
-**Scope:** Custom light-mode Open Graph card and SEO/social `<meta>` tags in `index.html` with zero new npm dependencies.
+**Dimensions:** `1200×630` JPEG under 300 KB (`src/assets/og.jpg`, served at `/og.jpg`) + `64×64` SVG / `180×180` PNG GitHub-grid `T` favicon (`src/assets/favicon.svg`, `src/assets/favicon.png`)  
+**Scope:** Custom light-mode Open Graph card, GitHub contribution-grid `T` favicon, and SEO/social `<meta>` tags in `index.html` with zero new npm dependencies.
 
 ---
 
@@ -20,6 +20,6 @@ Translates the layered engineering collage structure directly into Tyra KJ's war
 ---
 
 ## 2. Asset Delivery & Meta Tags
-- Store rasterized `1200×630` asset at `src/assets/og.png` (keeping `public/` absent).
-- Serve `/og.png` in Vite dev/preview middleware and emit `dist/og.png` during `vite build` via `ogAssetPlugin()` in `vite.config.ts`.
-- Declare Open Graph (`og:type`, `og:url`, `og:title`, `og:description`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`) and Twitter (`summary_large_image`, `@tyraaakj`) tags in `index.html`.
+- Store `1200×630` compressed JPEG (<300 KB for WhatsApp compatibility) at `src/assets/og.jpg` alongside 5×5 GitHub-grid `T` favicon assets `src/assets/favicon.svg` and `src/assets/favicon.png` (keeping `public/` absent).
+- Serve `/og.jpg`, `/favicon.svg`, `/favicon.png`, and `/apple-touch-icon.png` in Vite dev/preview middleware and emit them at `dist/` root during `vite build` via `rootAssetsPlugin()` in `vite.config.ts`.
+- Declare Open Graph (`og:type`, `og:url`, `og:title`, `og:description`, `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`) and Twitter (`summary_large_image`, `@tyraaakj`) tags in `index.html` pointing to `https://tyrakj.vercel.app/og.jpg`.
