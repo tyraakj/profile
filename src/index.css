@@ -303,49 +303,6 @@ body {
   gap: 10px;
 }
 
-.scroll-hint {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: rgba(17, 17, 17, 0.5);
-  letter-spacing: 0.22em;
-  text-align: center;
-  pointer-events: none;
-}
-
-.scroll-line {
-  width: 1px;
-  height: 28px;
-  background: linear-gradient(to bottom, var(--amber), transparent);
-  margin: 6px auto 0;
-  animation: drip 1.6s ease-in-out infinite;
-}
-
-@keyframes drip {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-
-  50.01% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-
 /* ── VERTICAL TIMELINE (BORDERLESS EDITORIAL OVER GITHUB GRID) ── */
 .drive-timeline-section {
   position: relative;
@@ -1373,10 +1330,6 @@ section {
 
   .hero-stack-pills {
     gap: 6px;
-  }
-
-  .scroll-hint {
-    bottom: 14px;
   }
 
   .drive-timeline-section {

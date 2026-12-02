@@ -52,11 +52,6 @@ export default function Hero({ heroRef, cardRef }: HeroProps) {
             </div>
           </div>
         </div>
-
-        <div className="scroll-hint" aria-hidden="true">
-          <span>SCROLL TO DRIVE</span>
-          <div className="scroll-line" />
-        </div>
       </div>
     </section>
   );
